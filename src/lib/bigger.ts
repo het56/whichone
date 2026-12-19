@@ -45,8 +45,8 @@ export const CATEGORIES: Category[] = [
     question: "Which cost more to make?",
     unit: "", compact: true, prefix: "$",
     items: [
-      { id: "mars-film-0", name: "Mars Orbiter Mission (Mangalyaan)", emoji: "🚀", value: 74_000_000, label: "Space mission" },
-      { id: "mars-film-1", name: "Gravity", emoji: "🎬", value: 100_000_000, label: "Film" },
+      { id: "mars-film-0", name: "India's Mars Orbiter Mission (Mangalyaan)", emoji: "🚀", value: 74_000_000, label: "Space mission" },
+      { id: "mars-film-1", name: "Gravity Movie", emoji: "🎬", value: 100_000_000, label: "Film" },
     ],
   },
   {
