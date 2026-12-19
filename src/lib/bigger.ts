@@ -1,23 +1,11 @@
-export type CategoryId =
-  | "country-area"
-  | "country-population"
-  | "mountain-height"
-  | "river-length"
-  | "city-population"
-  | "building-height"
-  | "animal-speed"
-  | "animal-lifespan"
-  | "planet-size"
-  | "company-revenue"
-  | "price";
+export type CategoryId = string;
 
 export interface Item {
   id: string;
   name: string;
   emoji: string;
-  /** Approximate real-world value in the category's base unit. */
+  /** Approximate value in the category's unit. */
   value: number;
-  /** Overrides the category label on the card, for mixed categories such as price. */
   label?: string;
 }
 
@@ -27,174 +15,191 @@ export interface Category {
   question: string;
   unit: string;
   prefix?: string;
-  /** Compact values read as 17.1M instead of 17,098,000. */
   compact: boolean;
   items: Item[];
 }
 
+// Each category is one fixed question with its two intended answers.
+// Monetary comparisons use approximate nominal USD unless marked otherwise.
 export const CATEGORIES: Category[] = [
   {
-    id: "country-area",
-    label: "Country",
-    question: "Which has a larger area?",
-    unit: "km²",
-    compact: true,
+    id: "construction", label: "Comparison",
+    question: "Which cost more to build?",
+    unit: "", compact: true, prefix: "$",
     items: [
-      { id: "area-russia", name: "Russia", emoji: "🇷🇺", value: 17_098_000 },
-      { id: "area-canada", name: "Canada", emoji: "🇨🇦", value: 9_985_000 },
-      { id: "area-brazil", name: "Brazil", emoji: "🇧🇷", value: 8_516_000 },
-      { id: "area-australia", name: "Australia", emoji: "🇦🇺", value: 7_692_000 },
-      { id: "area-india", name: "India", emoji: "🇮🇳", value: 3_287_000 },
-      { id: "area-japan", name: "Japan", emoji: "🇯🇵", value: 378_000 },
+      { id: "construction-0", name: "Eiffel Tower", emoji: "🗼", value: 1_500_000, label: "Landmark" },
+      { id: "construction-1", name: "White House", emoji: "🏛️", value: 232_000, label: "Landmark" },
     ],
   },
   {
-    id: "country-population",
-    label: "Country",
-    question: "Which has more people?",
-    unit: "people",
-    compact: true,
+    id: "perfume", label: "Comparison",
+    question: "Which is worth more?",
+    unit: "", compact: true, prefix: "$",
     items: [
-      { id: "pop-india", name: "India", emoji: "🇮🇳", value: 1_430_000_000 },
-      { id: "pop-usa", name: "United States", emoji: "🇺🇸", value: 340_000_000 },
-      { id: "pop-indonesia", name: "Indonesia", emoji: "🇮🇩", value: 280_000_000 },
-      { id: "pop-nigeria", name: "Nigeria", emoji: "🇳🇬", value: 225_000_000 },
-      { id: "pop-germany", name: "Germany", emoji: "🇩🇪", value: 84_000_000 },
+      { id: "perfume-0", name: "Clive Christian Imperial Majesty", emoji: "🧴", value: 215_000, label: "Perfume" },
+      { id: "perfume-1", name: "Mercedes S-Class", emoji: "🚘", value: 125_000, label: "Car" },
     ],
   },
   {
-    id: "mountain-height",
-    label: "Mountain",
-    question: "Which is taller?",
-    unit: "m",
-    compact: false,
+    id: "mars-film", label: "Comparison",
+    question: "Which cost more to make?",
+    unit: "", compact: true, prefix: "$",
     items: [
-      { id: "mt-everest", name: "Mount Everest", emoji: "🏔️", value: 8849 },
-      { id: "mt-k2", name: "K2", emoji: "⛰️", value: 8611 },
-      { id: "mt-kilimanjaro", name: "Kilimanjaro", emoji: "🌋", value: 5895 },
-      { id: "mt-blanc", name: "Mont Blanc", emoji: "🗻", value: 4806 },
-      { id: "mt-fuji", name: "Mount Fuji", emoji: "🗾", value: 3776 },
+      { id: "mars-film-0", name: "Mars Orbiter Mission (Mangalyaan)", emoji: "🚀", value: 74_000_000, label: "Space mission" },
+      { id: "mars-film-1", name: "Gravity", emoji: "🎬", value: 100_000_000, label: "Film" },
     ],
   },
   {
-    id: "river-length",
-    label: "River",
-    question: "Which is longer?",
-    unit: "km",
-    compact: false,
+    id: "titanic", label: "Comparison",
+    question: "Which cost more to make?",
+    unit: "", compact: true, prefix: "$",
     items: [
-      { id: "river-nile", name: "Nile", emoji: "🐊", value: 6650 },
-      { id: "river-amazon", name: "Amazon", emoji: "🌴", value: 6400 },
-      { id: "river-yangtze", name: "Yangtze", emoji: "🐼", value: 6300 },
-      { id: "river-mississippi", name: "Mississippi", emoji: "🚢", value: 3770 },
-      { id: "river-danube", name: "Danube", emoji: "🎻", value: 2850 },
-      { id: "river-ganges", name: "Ganges", emoji: "🪷", value: 2525 },
+      { id: "titanic-0", name: "RMS Titanic", emoji: "🚢", value: 7_500_000, label: "Ship" },
+      { id: "titanic-1", name: "Titanic (1997)", emoji: "🎬", value: 200_000_000, label: "Film" },
     ],
   },
   {
-    id: "city-population",
-    label: "City",
-    question: "Which city area has more people?",
-    unit: "people",
-    compact: true,
-    items: [
-      { id: "city-tokyo", name: "Tokyo", emoji: "🗼", value: 37_000_000 },
-      { id: "city-delhi", name: "Delhi", emoji: "🛺", value: 33_000_000 },
-      { id: "city-sao-paulo", name: "São Paulo", emoji: "⚽", value: 22_600_000 },
-      { id: "city-paris", name: "Paris", emoji: "🥐", value: 11_000_000 },
-      { id: "city-sydney", name: "Sydney", emoji: "🦘", value: 5_300_000 },
-    ],
-  },
-  {
-    id: "building-height",
-    label: "Landmark",
-    question: "Which is taller?",
-    unit: "m",
-    compact: false,
-    items: [
-      { id: "b-burj", name: "Burj Khalifa", emoji: "🏙️", value: 828 },
-      { id: "b-shanghai", name: "Shanghai Tower", emoji: "🌆", value: 632 },
-      { id: "b-wtc", name: "One World Trade Center", emoji: "🏢", value: 541 },
-      { id: "b-eiffel", name: "Eiffel Tower", emoji: "🗼", value: 330 },
-      { id: "b-liberty", name: "Statue of Liberty", emoji: "🗽", value: 93 },
-      { id: "b-pisa", name: "Leaning Tower of Pisa", emoji: "🍕", value: 56 },
-    ],
-  },
-  {
-    id: "animal-speed",
-    label: "Animal",
-    question: "Which is faster at top speed?",
-    unit: "km/h",
-    compact: false,
-    items: [
-      { id: "speed-falcon", name: "Peregrine falcon", emoji: "🦅", value: 390 },
-      { id: "speed-cheetah", name: "Cheetah", emoji: "🐆", value: 110 },
-      { id: "speed-lion", name: "Lion", emoji: "🦁", value: 80 },
-      { id: "speed-elephant", name: "Elephant", emoji: "🐘", value: 40 },
-      { id: "speed-snail", name: "Garden snail", emoji: "🐌", value: 0.05 },
-    ],
-  },
-  {
-    id: "animal-lifespan",
-    label: "Animal",
-    question: "Which lives longer?",
-    unit: "years",
-    compact: false,
-    items: [
-      { id: "life-shark", name: "Greenland shark", emoji: "🦈", value: 270 },
-      { id: "life-tortoise", name: "Giant tortoise", emoji: "🐢", value: 150 },
-      { id: "life-elephant", name: "Elephant", emoji: "🐘", value: 65 },
-      { id: "life-horse", name: "Horse", emoji: "🐴", value: 28 },
-      { id: "life-dog", name: "Dog", emoji: "🐶", value: 13 },
-      { id: "life-mouse", name: "Mouse", emoji: "🐭", value: 2 },
-    ],
-  },
-  {
-    id: "planet-size",
-    label: "Planet",
-    question: "Which is wider?",
-    unit: "km",
-    compact: false,
-    items: [
-      { id: "planet-jupiter", name: "Jupiter", emoji: "🟠", value: 139_820 },
-      { id: "planet-saturn", name: "Saturn", emoji: "🪐", value: 116_460 },
-      { id: "planet-neptune", name: "Neptune", emoji: "🔵", value: 49_244 },
-      { id: "planet-earth", name: "Earth", emoji: "🌍", value: 12_742 },
-      { id: "planet-mars", name: "Mars", emoji: "🔴", value: 6779 },
-      { id: "planet-mercury", name: "Mercury", emoji: "🌑", value: 4879 },
-    ],
-  },
-  {
-    id: "company-revenue",
-    label: "Company",
-    question: "Which earns more revenue per year?",
-    unit: "",
-    prefix: "$",
-    compact: true,
-    items: [
-      { id: "rev-amazon", name: "Amazon", emoji: "📦", value: 640_000_000_000 },
-      { id: "rev-apple", name: "Apple", emoji: "🍎", value: 400_000_000_000 },
-      { id: "rev-toyota", name: "Toyota", emoji: "🚗", value: 310_000_000_000 },
-      { id: "rev-samsung", name: "Samsung", emoji: "📱", value: 220_000_000_000 },
-      { id: "rev-nike", name: "Nike", emoji: "👟", value: 48_000_000_000 },
-      { id: "rev-spotify", name: "Spotify", emoji: "🎧", value: 17_000_000_000 },
-    ],
-  },
-  {
-    // The one mixed category: very different things compared by price.
-    id: "price",
-    label: "Price tag",
+    id: "painting", label: "Comparison",
     question: "Which costs more?",
-    unit: "",
-    prefix: "$",
-    compact: false,
+    unit: "", compact: true, prefix: "$",
     items: [
-      { id: "price-tesla", name: "Tesla Model 3", emoji: "🚘", value: 40_000, label: "Car" },
-      { id: "price-rolex", name: "Rolex Submariner", emoji: "⌚", value: 10_000, label: "Watch" },
-      { id: "price-lv", name: "Louis Vuitton purse", emoji: "👜", value: 2000, label: "Luxury bag" },
-      { id: "price-iphone", name: "iPhone 18 Pro", emoji: "📱", value: 1099, label: "Phone" },
-      { id: "price-ps5", name: "PlayStation 5", emoji: "🎮", value: 500, label: "Console" },
-      { id: "price-bigmac", name: "Big Mac", emoji: "🍔", value: 6, label: "Fast food" },
+      { id: "painting-0", name: "Salvator Mundi", emoji: "🖼️", value: 450_300_000, label: "Painting" },
+      { id: "painting-1", name: "Boeing 747-8", emoji: "✈️", value: 418_000_000, label: "Aircraft list price" },
+    ],
+  },
+  {
+    id: "auction", label: "Comparison",
+    question: "Which sold for more?",
+    unit: "", compact: true, prefix: "$",
+    items: [
+      { id: "auction-0", name: "Comedian", emoji: "🍌", value: 6_200_000, label: "Artwork" },
+      { id: "auction-1", name: "Jane Birkin’s original Birkin", emoji: "👜", value: 10_100_000, label: "Handbag" },
+    ],
+  },
+  {
+    id: "per-gram", label: "Comparison",
+    question: "Which is more expensive per gram?",
+    unit: "/g", compact: true, prefix: "$",
+    items: [
+      { id: "per-gram-0", name: "Pink Star diamond", emoji: "💎", value: 5_930_000, label: "Diamond" },
+      { id: "per-gram-1", name: "Californium-252", emoji: "⚛️", value: 27_000_000, label: "Material" },
+    ],
+  },
+  {
+    id: "india-space", label: "Comparison",
+    question: "Which cost more?",
+    unit: "crore", compact: false, prefix: "₹",
+    items: [
+      { id: "india-space-0", name: "Statue of Unity", emoji: "🗿", value: 2_989, label: "Statue" },
+      { id: "india-space-1", name: "Chandrayaan-3", emoji: "🚀", value: 615, label: "Moon mission" },
+    ],
+  },
+  {
+    id: "cleopatra", label: "Comparison",
+    question: "Which is older on Earth: sharks or trees??",
+    unit: "years", compact: false,
+    items: [
+      { id: "cleopatra-0", name: "Cleopatra to Moon landing", emoji: "🌕", value: 2_017, label: "Time gap" },
+      { id: "cleopatra-1", name: "Great Pyramid to Cleopatra", emoji: "🔺", value: 2_510, label: "Time gap" },
+    ],
+  },
+  {
+    id: "oxford", label: "Comparison",
+    question: "Which is older?",
+    unit: "years old", compact: false,
+    items: [
+      { id: "oxford-0", name: "University of Oxford", emoji: "🎓", value: 930, label: "Teaching began c. 1096" },
+      { id: "oxford-1", name: "Aztec Empire", emoji: "🏛️", value: 598, label: "Empire began 1428" },
+    ],
+  },
+  {
+    id: "nintendo", label: "Comparison",
+    question: "Which is older?",
+    unit: "months old", compact: false,
+    items: [
+      { id: "nintendo-0", name: "Nintendo", emoji: "🎴", value: 1_647, label: "Founded 1889" },
+      { id: "nintendo-1", name: "Eiffel Tower", emoji: "🗼", value: 1_653, label: "Opened 1889" },
+    ],
+  },
+  {
+    id: "calculus", label: "Comparison",
+    question: "Which is older?",
+    unit: "years old", compact: false,
+    items: [
+      { id: "calculus-0", name: "Harvard University", emoji: "🎓", value: 390, label: "Founded 1636" },
+      { id: "calculus-1", name: "Calculus", emoji: "📐", value: 361, label: "Modern calculus c. 1665" },
+    ],
+  },
+  {
+    id: "trees", label: "Comparison",
+    question: "Which are more numerous?",
+    unit: "", compact: true,
+    items: [
+      { id: "trees-0", name: "Trees on Earth", emoji: "🌳", value: 3_000_000_000_000, label: "Trees" },
+      { id: "trees-1", name: "Stars in the Milky Way", emoji: "⭐", value: 400_000_000_000, label: "Stars" },
+    ],
+  },
+  {
+    id: "height", label: "Comparison",
+    question: "Which is taller?",
+    unit: "m", compact: false,
+    items: [
+      { id: "height-0", name: "Hyperion", emoji: "🌲", value: 116, label: "Tree" },
+      { id: "height-1", name: "Statue of Liberty", emoji: "🗽", value: 93, label: "Ground to torch" },
+    ],
+  },
+  {
+    id: "venus", label: "Comparison",
+    question: "On Venus, which lasts longer?",
+    unit: "Earth days", compact: false,
+    items: [
+      { id: "venus-0", name: "One day (rotation)", emoji: "🪐", value: 243, label: "Rotation" },
+      { id: "venus-1", name: "One year", emoji: "☀️", value: 225, label: "Orbit" },
+    ],
+  },
+  {
+    id: "speed", label: "Comparison",
+    question: "Which is faster at top speed?",
+    unit: "km/h", compact: false,
+    items: [
+      { id: "speed-0", name: "Usain Bolt", emoji: "🏃", value: 44.7, label: "Runner" },
+      { id: "speed-1", name: "House cat", emoji: "🐱", value: 48, label: "Animal" },
+    ],
+  },
+  {
+    id: "animals", label: "Comparison",
+    question: "Which kills more people per year?",
+    unit: "deaths/year", compact: false,
+    items: [
+      { id: "animals-0", name: "Sharks worldwide", emoji: "🦈", value: 8, label: "Worldwide" },
+      { id: "animals-1", name: "Cows in the US", emoji: "🐄", value: 20, label: "United States" },
+    ],
+  },
+  {
+    id: "population", label: "Comparison",
+    question: "Which has more people?",
+    unit: "people", compact: true,
+    items: [
+      { id: "population-0", name: "Mumbai", emoji: "🏙️", value: 12_400_000, label: "City proper" },
+      { id: "population-1", name: "Sweden", emoji: "🇸🇪", value: 10_500_000, label: "Country" },
+    ],
+  },
+  {
+    id: "biomass", label: "Comparison",
+    question: "Which weighs more in total?",
+    unit: "relative mass", compact: false,
+    items: [
+      { id: "biomass-0", name: "All humans", emoji: "🧑", value: 5, label: "Human biomass" },
+      { id: "biomass-1", name: "All ants on Earth", emoji: "🐜", value: 1, label: "Ant biomass" },
+    ],
+  },
+  {
+    id: "duration", label: "Comparison",
+    question: "Which is longer?",
+    unit: "min", compact: false,
+    items: [
+      { id: "duration-0", name: "Lord of the Rings extended trilogy", emoji: "💍", value: 714, label: "Movie runtime" },
+      { id: "duration-1", name: "Mumbai to London flight", emoji: "✈️", value: 600, label: "Approx. flight time" },
     ],
   },
 ];
@@ -221,7 +226,7 @@ function trim(value: number, digits: number): string {
 
 export function formatValue(category: Category, value: number): string {
   let text: string;
-  if (!category.compact) text = trim(value, value < 10 ? 2 : 0);
+  if (!category.compact) text = trim(value, value % 1 !== 0 ? 2 : 0);
   else if (value >= 1e9) text = `${trim(value / 1e9, value >= 1e10 ? 0 : 2)}B`;
   else if (value >= 1e6) text = `${trim(value / 1e6, 1)}M`;
   else if (value >= 1e4) text = `${trim(value / 1e3, 0)}K`;
@@ -233,44 +238,23 @@ function pick<T>(list: T[], rng: () => number): T | undefined {
   return list[Math.min(list.length - 1, Math.floor(rng() * list.length))];
 }
 
-/**
- * Builds the next pair. After a correct answer the winner keeps its slot and meets a
- * fresh challenger from the same category; once that category runs dry (or on the
- * first round) a different category is drawn. Items only repeat after all were used.
- */
+/** Draw each fixed comparison once per cycle, with randomized card positions. */
 export function nextRound(
-  prev: { round: Round; winner: Item } | null,
+  _prev: { round: Round; winner: Item } | null,
   used: ReadonlySet<string>,
   rng: () => number = Math.random,
 ): { round: Round; used: Set<string> } {
-  if (prev) {
-    const category = getCategory(prev.round.categoryId);
-    const challenger = pick(
-      category.items.filter((item) => !used.has(item.id) && item.id !== prev.round.a.id && item.id !== prev.round.b.id),
-      rng,
-    );
-    if (challenger) {
-      const round: Round =
-        prev.round.a.id === prev.winner.id
-          ? { categoryId: category.id, a: prev.winner, b: challenger }
-          : { categoryId: category.id, a: challenger, b: prev.winner };
-      return { round, used: new Set([...used, challenger.id]) };
-    }
-  }
-
-  const others = CATEGORIES.filter((category) => category.id !== prev?.round.categoryId);
   let seen = new Set(used);
-  let pools = others.filter((category) => category.items.filter((item) => !seen.has(item.id)).length >= 2);
-  if (pools.length === 0) {
+  let available = CATEGORIES.filter((category) => category.items.every((item) => !seen.has(item.id)));
+  if (available.length === 0) {
     seen = new Set();
-    pools = others;
+    available = CATEGORIES;
   }
-  const category = pick(pools, rng) ?? CATEGORIES[0];
-  if (!category) throw new Error("No categories");
-  const fresh = category.items.filter((item) => !seen.has(item.id));
-  const a = pick(fresh, rng);
-  const b = pick(fresh.filter((item) => item.id !== a?.id), rng);
-  if (!a || !b) throw new Error("Category needs two items");
+  const category = pick(available, rng);
+  const first = category?.items[0];
+  const second = category?.items[1];
+  if (!category || !first || !second) throw new Error("Comparison needs two items");
+  const [a, b] = rng() < 0.5 ? [first, second] : [second, first];
   seen.add(a.id);
   seen.add(b.id);
   return { round: { categoryId: category.id, a, b }, used: seen };
