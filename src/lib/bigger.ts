@@ -96,7 +96,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     id: "cleopatra", label: "Comparison",
-    question: "Which is older on Earth: sharks or trees??",
+    question: "Which time gap is bigger?",
     unit: "years", compact: false,
     items: [
       { id: "cleopatra-0", name: "Cleopatra to Moon landing", emoji: "🌕", value: 2_017, label: "Time gap" },

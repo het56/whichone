@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  CATEGORIES,
   ArrowRight,
   BadgeCheck,
   Check,
@@ -76,7 +77,7 @@ function IntroPreview() {
         </div>
         <span className="sticker absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-card font-display text-xs">VS</span>
       </div>
-      <div className="mt-4 font-mono text-[9px] uppercase text-muted-foreground">* one wrong tap and it's over</div>
+      <div className="mt-4 font-mono text-[9px] uppercase text-muted-foreground">* 20 questions per game</div>
       <div className="sticker absolute -right-3 -top-5 rotate-6 rounded-full bg-accent px-4 py-2 font-display text-xs uppercase text-accent-foreground sm:-right-7">
         Tap one!
       </div>
@@ -90,6 +91,7 @@ export default function WhichIsBigger() {
   const [round, setRound] = useState<Round | null>(null);
   const [pickedId, setPickedId] = useState<string | null>(null);
   const [streak, setStreak] = useState(0);
+  const [runBest, setRunBest] = useState(0);
   const [best, setBest] = useState(0);
   const [isNewBest, setIsNewBest] = useState(false);
   const [history, setHistory] = useState<Answered[]>([]);
@@ -115,6 +117,7 @@ export default function WhichIsBigger() {
     setRound(first.round);
     setPickedId(null);
     setStreak(0);
+    setRunBest(0);
     setHistory([]);
     setIsNewBest(false);
     setShareNote(null);
@@ -134,6 +137,7 @@ export default function WhichIsBigger() {
     if (item.id === winner.id) {
       const nextStreak = streak + 1;
       setStreak(nextStreak);
+      setRunBest((current) => Math.max(current, nextStreak));
       if (nextStreak > bestRef.current) {
         bestRef.current = nextStreak;
         window.localStorage.setItem(BEST_KEY, String(nextStreak));
@@ -142,13 +146,14 @@ export default function WhichIsBigger() {
       }
       playSound("success", soundOn);
     } else {
+      setStreak(0);
       playSound("wrong", soundOn);
     }
   };
 
   const advance = () => {
     if (!round || !winner) return;
-    if (!wasCorrect) {
+    if (history.length >= CATEGORIES.length) {
       setPhase("over");
       playSound("finish", soundOn);
       return;
@@ -160,7 +165,8 @@ export default function WhichIsBigger() {
     playSound("tap", soundOn);
   };
 
-  const rank = getRank(streak);
+  const rank = getRank(runBest);
+  const correctCount = history.filter((entry) => getWinner(entry.round).id === entry.pickedId).length;
 
   const downloadImage = async () => {
     if (!cardRef.current || saving) return;
@@ -171,7 +177,7 @@ export default function WhichIsBigger() {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `which-is-bigger-streak-${streak}.png`;
+      link.download = `which-is-bigger-streak-${runBest}.png`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -185,7 +191,7 @@ export default function WhichIsBigger() {
   };
 
   const share = async () => {
-    const text = `I got a streak of ${streak} on Which Is Bigger? and ranked “${rank.title}”. Can you beat me?`;
+    const text = `I got ${correctCount}/${CATEGORIES.length} correct with a best streak of ${runBest} on Which Is Bigger? Can you beat me?`;
     const url = window.location.href;
     const copyLink = async () => {
       try {
@@ -246,7 +252,7 @@ export default function WhichIsBigger() {
                 Which<br />is<br /><span className="display-outline">bigger?</span>
               </h1>
               <p className="mt-6 max-w-lg text-base font-medium leading-relaxed sm:text-lg">
-                Two things. One question. <strong>Tap the bigger one.</strong> Countries, mountains, animals, planets, price tags and more. Get it right and the winner faces a new challenger. <strong>One wrong tap ends your streak.</strong>
+                Two things. One question. <strong>Tap the bigger one.</strong> Play all {CATEGORIES.length} questions in a random order. A wrong answer resets your streak, and you can keep playing.
               </p>
               <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                 <button
@@ -294,7 +300,7 @@ export default function WhichIsBigger() {
             <div className={cn("relative overflow-hidden rounded-xl border-2 border-foreground bg-card shadow-brutal", revealed && !wasCorrect && "feedback-shake")}>
               <div className="flex items-center justify-between border-b-2 border-foreground bg-secondary px-4 py-3 font-mono text-[9px] font-bold uppercase tracking-widest sm:text-[11px]">
                 <span>Department of big things™</span>
-                <span>Round {String(history.length + (revealed ? 0 : 1)).padStart(2, "0")}</span>
+                <span>Question {String(history.length + (revealed ? 0 : 1)).padStart(2, "0")} / {CATEGORIES.length}</span>
               </div>
 
               <div className="p-4 sm:p-7">
@@ -352,7 +358,7 @@ export default function WhichIsBigger() {
                         onClick={advance}
                         className="brutal-button mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-4 font-display text-sm uppercase text-accent-foreground"
                       >
-                        {wasCorrect ? "Next round" : "See results"} <ArrowRight className="h-5 w-5" />
+                        {history.length >= CATEGORIES.length ? "See results" : "Next question"} <ArrowRight className="h-5 w-5" />
                       </button>
                     </div>
                   ) : (
@@ -366,7 +372,7 @@ export default function WhichIsBigger() {
 
         {phase === "over" && (
           <section className="relative mx-auto max-w-2xl animate-pop py-4 sm:py-8">
-            {streak >= 4 && (
+            {runBest >= 4 && (
               <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
                 {Array.from({ length: 18 }, (_, index) => (
                   <span
@@ -385,8 +391,8 @@ export default function WhichIsBigger() {
                   <span className="flex h-7 w-7 items-center justify-center rounded-md border-2 border-foreground bg-primary"><Scale className="h-4 w-4" /></span>
                   Which is Bigger?
                 </div>
-                <div className="mt-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">My streak</div>
-                <div className="font-display text-7xl leading-none sm:text-8xl" data-testid="final-streak">{streak}</div>
+                <div className="mt-5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">My best streak</div>
+                <div className="font-display text-7xl leading-none sm:text-8xl" data-testid="final-streak">{runBest}</div>
                 <div className="mt-4 inline-flex -rotate-2 items-center gap-2 rounded-full border-2 border-foreground bg-primary px-4 py-2 font-display text-lg uppercase shadow-brutal-sm sm:text-2xl">
                   <Trophy className="h-5 w-5" /> {rank.title}
                 </div>
@@ -397,12 +403,12 @@ export default function WhichIsBigger() {
 
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="rounded-lg border-2 border-foreground bg-secondary p-3 text-center">
-                <div className="font-mono text-[9px] font-bold uppercase">Final streak</div>
-                <div className="mt-1 font-display text-2xl">{streak}</div>
+                <div className="font-mono text-[9px] font-bold uppercase">Best streak this game</div>
+                <div className="mt-1 font-display text-2xl">{runBest}</div>
               </div>
               <div className="rounded-lg border-2 border-foreground bg-secondary p-3 text-center">
-                <div className="font-mono text-[9px] font-bold uppercase">{isNewBest ? "New best streak!" : "Best streak"}</div>
-                <div className="mt-1 font-display text-2xl">{best}</div>
+                <div className="font-mono text-[9px] font-bold uppercase">{isNewBest ? "New best streak! · Correct" : "Correct answers"}</div>
+                <div className="mt-1 font-display text-2xl">{correctCount} / {CATEGORIES.length}</div>
               </div>
             </div>
 
