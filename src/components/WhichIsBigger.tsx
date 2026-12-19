@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  CATEGORIES,
   ArrowRight,
   BadgeCheck,
   Check,
@@ -19,6 +18,7 @@ import {
 import { toBlob } from "html-to-image";
 
 import {
+  CATEGORIES,
   formatValue,
   getCategory,
   getRank,
