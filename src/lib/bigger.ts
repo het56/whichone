@@ -260,10 +260,10 @@ export function nextRound(
   return { round: { categoryId: category.id, a, b }, used: seen };
 }
 
-export function getRank(streak: number): { title: string; message: string } {
-  if (streak >= 20) return { title: "World Genius", message: "Encyclopedias call you when they are unsure." };
-  if (streak >= 13) return { title: "Atlas Brain", message: "You have clearly stared at a globe for fun." };
-  if (streak >= 8) return { title: "Globetrotter", message: "Well travelled, at least in your head." };
-  if (streak >= 4) return { title: "Explorer", message: "You know things. Not all the things, but things." };
+export function getRank(score: number): { title: string; message: string } {
+  if (score >= 18) return { title: "World Genius", message: "Encyclopedias call you when they are unsure." };
+  if (score >= 14) return { title: "Atlas Brain", message: "You have clearly stared at a globe for fun." };
+  if (score >= 10) return { title: "Globetrotter", message: "Well travelled, at least in your head." };
+  if (score >= 6) return { title: "Explorer", message: "You know things. Not all the things, but things." };
   return { title: "Tourist", message: "You took a wrong turn at the first signpost. Go again!" };
 }
