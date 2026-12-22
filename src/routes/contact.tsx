@@ -22,7 +22,7 @@ function ContactPage() {
         </div>
         <h1 className="font-display text-4xl uppercase sm:text-5xl">Contact Us</h1>
         <p className="mt-3 text-muted-foreground">Have a question or feedback? Send us a message using the form below.</p>
-        <form action="https://formsubmit.co/vrajp4111@gmail.com" method="POST" className="mt-6 space-y-5">
+        <form action="https://formsubmit.co/vrajp41112@gmail.com" method="POST" className="mt-6 space-y-5">
           <div className="space-y-2">
             <label htmlFor="contact-name" className="font-bold">Name</label>
             <input id="contact-name" name="name" autoComplete="name" required className={fieldClass} />
