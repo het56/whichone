@@ -13,6 +13,7 @@ export interface Category {
   id: CategoryId;
   label: string;
   question: string;
+  explanation?: string;
   unit: string;
   prefix?: string;
   compact: boolean;
@@ -36,7 +37,7 @@ export const CATEGORIES: Category[] = [
     question: "Which is worth more?",
     unit: "", compact: true, prefix: "$",
     items: [
-      { id: "perfume-0", name: "Clive Christian Imperial Majesty", emoji: "🧴", value: 215_000, label: "Perfume" },
+      { id: "perfume-0", name: "Clive Christian Imperial Majesty Perfume", emoji: "🧴", value: 215_000, label: "Perfume" },
       { id: "perfume-1", name: "Mercedes S-Class", emoji: "🚘", value: 125_000, label: "Car" },
     ],
   },
@@ -54,8 +55,8 @@ export const CATEGORIES: Category[] = [
     question: "Which cost more to make?",
     unit: "", compact: true, prefix: "$",
     items: [
-      { id: "titanic-0", name: "RMS Titanic", emoji: "🚢", value: 7_500_000, label: "Ship" },
-      { id: "titanic-1", name: "Titanic (1997)", emoji: "🎬", value: 200_000_000, label: "Film" },
+      { id: "titanic-0", name: "Titanic Ship", emoji: "🚢", value: 7_500_000, label: "Ship" },
+      { id: "titanic-1", name: "Titanic (1997) Movie", emoji: "🎬", value: 200_000_000, label: "Film" },
     ],
   },
   {
@@ -72,8 +73,8 @@ export const CATEGORIES: Category[] = [
     question: "Which sold for more?",
     unit: "", compact: true, prefix: "$",
     items: [
-      { id: "auction-0", name: "Comedian", emoji: "🍌", value: 6_200_000, label: "Artwork" },
-      { id: "auction-1", name: "Jane Birkin’s original Birkin", emoji: "👜", value: 10_100_000, label: "Handbag" },
+      { id: "auction-0", name: "Comedian's Artwork", emoji: "🍌", value: 6_200_000, label: "Artwork" },
+      { id: "auction-1", name: "Jane Birkin’s original Birkin Handbag", emoji: "👜", value: 10_100_000, label: "Handbag" },
     ],
   },
   {
@@ -85,24 +86,27 @@ export const CATEGORIES: Category[] = [
       { id: "per-gram-1", name: "Californium-252", emoji: "⚛️", value: 27_000_000, label: "Material" },
     ],
   },
+  
   {
-    id: "india-space", label: "Comparison",
-    question: "Which cost more?",
-    unit: "crore", compact: false, prefix: "₹",
+    id: "planet", label: "Comparison",
+    question: "Which planet's surface is hotter: Venus or Mercury?",
+    unit: "celsius", compact: false,
     items: [
-      { id: "india-space-0", name: "Statue of Unity", emoji: "🗿", value: 2_989, label: "Statue" },
-      { id: "india-space-1", name: "Chandrayaan-3", emoji: "🚀", value: 615, label: "Moon mission" },
+      { id: "planet-0", name: "Venus", emoji: "⚪", value: 465, label: "Temperature" },
+      { id: "planet-1", name: "Mercury", emoji: "🔴", value: 430, label: "Temperature" },
     ],
   },
+  // The following comparisons are not monetary, but are still fixed trivia questions.
   {
-    id: "cleopatra", label: "Comparison",
-    question: "Which time gap is bigger?",
-    unit: "years", compact: false,
+    id: "older", label: "Comparison",
+    question: "Which is older on Earth? Sharks or Trees",
+    unit: "years old", compact: false,
     items: [
-      { id: "cleopatra-0", name: "Cleopatra to Moon landing", emoji: "🌕", value: 2_017, label: "Time gap" },
-      { id: "cleopatra-1", name: "Great Pyramid to Cleopatra", emoji: "🔺", value: 2_510, label: "Time gap" },
+      { id: "older-0", name: "Sharks", emoji: "🦈", value: 420_000_000, label: "Sharks" },
+      { id: "older-1", name: "Trees", emoji: "🌳", value: 370_000_000, label: "Trees" },
     ],
   },
+
   {
     id: "oxford", label: "Comparison",
     question: "Which is older?",
@@ -185,22 +189,26 @@ export const CATEGORIES: Category[] = [
     ],
   },
   {
-    id: "biomass", label: "Comparison",
-    question: "Which weighs more in total?",
-    unit: "relative mass", compact: false,
+    id: "timezone", label: "Comparison",
+    question: "Which country spans more time zones: France or Russia?",
+    explanation: "France's overseas territories span the globe, giving it 12 time zones; Russia spans 11.",
+    unit: "time zones", compact: false,
     items: [
-      { id: "biomass-0", name: "All humans", emoji: "🧑", value: 5, label: "Human biomass" },
-      { id: "biomass-1", name: "All ants on Earth", emoji: "🐜", value: 1, label: "Ant biomass" },
+      { id: "time-0", name: "France", emoji: "🇫🇷", value: 12, label: "Time zones" },
+      { id: "time-1", name: "Russia", emoji: "🇷🇺", value: 11, label: "Time zones" },
     ],
   },
   {
-    id: "duration", label: "Comparison",
-    question: "Which is longer?",
-    unit: "min", compact: false,
-    items: [
-      { id: "duration-0", name: "Lord of the Rings extended trilogy", emoji: "💍", value: 714, label: "Movie runtime" },
-      { id: "duration-1", name: "Mumbai to London flight", emoji: "✈️", value: 600, label: "Approx. flight time" },
-    ],
+id:"country", label:"Comparison",
+question: "Which has more languages: Papua New Guinea or the whole continent of Europe?",
+unit: "languages", compact: false,
+items:[
+  {
+    id: "language 1", name: "Papua New Guinea" , emoji: "🇵🇬", value: 840, label: "Languages"},
+    {id: "language 2", name: "Europe" , emoji: "Europe", value: 225, label: "Languages"},
+
+  
+]
   },
 ];
 

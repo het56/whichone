@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { BookOpen, Home, Mail, Scale } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -125,8 +126,57 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <header className="bg-transparent">
+        <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-2 px-3 py-3 sm:px-8">
+          <Link to="/" reloadDocument className="flex shrink-0 items-center gap-2 font-display text-sm uppercase sm:text-base">
+            <span className="flex h-10 w-10 items-center justify-center rounded-md border-2 border-foreground bg-primary shadow-brutal-sm">
+              <Scale className="h-6 w-6" />
+            </span>
+            <span className="hidden whitespace-nowrap sm:inline">Which Is Bigger?</span>
+          </Link>
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+            <Link
+              to="/"
+              reloadDocument
+              activeOptions={{ exact: true }}
+              aria-label="Home"
+              className="brutal-button flex items-center gap-2 whitespace-nowrap rounded-md border-2 border-foreground px-2 py-2 font-display text-xs uppercase sm:px-3 sm:text-sm"
+              activeProps={{ className: "bg-primary" }}
+              inactiveProps={{ className: "bg-background" }}
+            >
+              <Home className="h-4 w-4 shrink-0" /> <span className="hidden sm:inline">Home</span>
+            </Link>
+            <Link
+              to="/contact"
+              aria-label="Contact Us"
+              className="brutal-button flex items-center gap-2 whitespace-nowrap rounded-md border-2 border-foreground px-2 py-2 font-display text-xs uppercase sm:px-3 sm:text-sm"
+              activeProps={{ className: "bg-primary" }}
+              inactiveProps={{ className: "bg-background" }}
+            >
+              <Mail className="h-4 w-4 shrink-0" /> <span className="hidden sm:inline">Contact Us</span>
+            </Link>
+            <Link
+              to="/blog"
+              aria-label="Blog"
+              className="brutal-button flex items-center gap-2 whitespace-nowrap rounded-md border-2 border-foreground px-2 py-2 font-display text-xs uppercase sm:px-3 sm:text-sm"
+              activeProps={{ className: "bg-primary" }}
+              inactiveProps={{ className: "bg-background" }}
+            >
+              <BookOpen className="h-4 w-4 shrink-0" /> <span className="hidden sm:inline">Blog</span>
+            </Link>
+          </div>
+        </nav>
+      </header>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <footer className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-center font-mono text-[10px] font-bold uppercase tracking-wider text-muted-foreground sm:flex-row sm:px-8">
+        <span className="flex items-center gap-2">
+          <Scale className="h-4 w-4" /> Free to play · Made for curious humans
+        </span>
+        <Link to="/privacy" className="underline underline-offset-4 hover:text-foreground">
+          Privacy Policy
+        </Link>
+      </footer>
     </QueryClientProvider>
   );
 }

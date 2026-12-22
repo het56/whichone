@@ -216,18 +216,11 @@ export default function WhichIsBigger() {
 
   return (
     <div className="paper-grid relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute left-[4%] top-32 hidden h-16 w-16 rotate-12 rounded-full border-2 border-foreground bg-secondary lg:block" />
       <div className="pointer-events-none absolute bottom-16 right-[5%] hidden rotate-12 border-2 border-foreground bg-primary px-4 py-2 font-mono text-xs font-bold lg:block">
         BIGGER? SMALLER?
       </div>
 
-      <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-8 sm:py-6">
-        <button type="button" onClick={() => setPhase("intro")} className="flex items-center gap-2 text-left" aria-label="Which Is Bigger home">
-          <span className="flex h-10 w-10 items-center justify-center rounded-md border-2 border-foreground bg-primary shadow-brutal-sm">
-            <Scale className="h-6 w-6" />
-          </span>
-          <span className="font-display text-sm uppercase leading-none sm:text-base">Which is<br />Bigger?</span>
-        </button>
+      <div className="relative z-20 mx-auto flex max-w-7xl items-center justify-end px-4 pt-3 sm:px-8">
         <div className="flex items-center gap-3">
           {best > 0 && (
             <div className="flex items-center gap-2 font-mono text-xs font-bold">
@@ -243,7 +236,7 @@ export default function WhichIsBigger() {
             {soundOn ? <Volume2 className="h-5 w-5" /> : <VolumeX className="h-5 w-5" />}
           </button>
         </div>
-      </header>
+      </div>
 
       <main className="relative z-10 mx-auto max-w-7xl px-4 pb-8 pt-4 sm:px-8 sm:pb-12">
         {phase === "intro" && (
@@ -357,6 +350,9 @@ export default function WhichIsBigger() {
                           Correct answer: {winner.name} — {formatValue(category, winner.value)}
                         </span>
                       </p>
+                      {category.explanation && (
+                        <p className="mt-2 pl-7 text-sm text-muted-foreground">{category.explanation}</p>
+                      )}
                       <button
                         type="button"
                         onClick={advance}
@@ -451,6 +447,9 @@ export default function WhichIsBigger() {
                         <div className="mt-0.5 font-mono text-xs text-muted-foreground">
                           Correct answer: {entryWinner.name} — {formatValue(entryCategory, entryWinner.value)}
                         </div>
+                        {entryCategory.explanation && (
+                          <p className="mt-1 text-xs text-muted-foreground">{entryCategory.explanation}</p>
+                        )}
                       </div>
                     </li>
                   );
@@ -462,9 +461,6 @@ export default function WhichIsBigger() {
         )}
       </main>
 
-      <footer className="relative z-10 mx-auto flex max-w-7xl items-center justify-center gap-2 px-4 pb-6 text-center font-mono text-[9px] font-bold uppercase tracking-wider text-muted-foreground sm:text-[10px]">
-        <Scale className="h-4 w-4" /> Free to play · Made for curious humans
-      </footer>
     </div>
   );
 }

@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the blog index and article routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/blog").at(-1)?.routeId).toBe("/blog/");
+    expect(router.matchRoutes("/blog/france-time-zones").at(-1)?.routeId).toBe("/blog/$slug");
+    expect(router.matchRoutes("/privacy").at(-1)?.routeId).toBe("/privacy");
+  });
 });
